@@ -1,0 +1,13 @@
+.program led_blink
+.wrap_target
+	pull block
+	out y, 32
+	set pins, 1
+	mov x, y
+lp1:
+	jmp x-- lp1
+	set pins, 0
+	mov x, y
+lp2:
+	jmp x-- lp2
+.wrap

@@ -26,7 +26,7 @@ int main() {
 
 	// Kirim periode delay ke TX FIFO state machine 
 	pio_sm_put_blocking(pio, sm, 500);
-	printf("09-pioexperiment running on pio0sm=%u pin=%u\n", sm, led_pin);
+	printf("09-pio-experiment running on pio0 sm=%u pin=%u\n", sm, led_pin);
 
 	while (true) {
 		tight_loop_contents();

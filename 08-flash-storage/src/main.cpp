@@ -10,7 +10,6 @@ namespace {
 
 constexpr uint32_t MAGIC = 0x50464C31;  // "PFL1"
 constexpr uint32_t SECTOR_SIZE = FLASH_SECTOR_SIZE;
-constexpr uint32_t NEUM_SECTOR = 4;
 constexpr uint32_t NUM_SECTORS = 4;
 constexpr uint32_t BASE_OFFSET = PICO_FLASH_SIZE_BYTES - (NUM_SECTORS * SECTOR_SIZE);
 
@@ -52,9 +51,7 @@ void write_record_safe(uint32_t next_slot, const FlashRecord& rec) {
 	}
 	flash_range_program(page_offset, page_buf, FLASH_PAGE_SIZE);
 	restore_interrupts(ints);
-
-	
-	    }
+}
 }  // namespace 
 
 int main() {
@@ -99,11 +96,11 @@ int main() {
 
 	sleep_ms(1500);
 	printf("\n=== 08 Flash Storage Logger Ready ===\n");
-	printf("slot=%lu seq=%lu boot_count=%lu raw=%u temp=%.2f C\n",
+	printf("slot=%lu seq=%lu boot_count=%lu raw=%lu temp=%.2f C\n",
 		static_cast<unsigned long>(next_slot),
 		static_cast<unsigned long>(next.seq),
 		static_cast<unsigned long>(next.boot_count),
-		next.raw_adc,
+		static_cast<unsigned long>(next.raw_adc),
 		next.temp_c);
 	
 	while (true) {

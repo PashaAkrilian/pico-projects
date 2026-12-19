@@ -59,6 +59,7 @@ int main() {
 				printf("Auto hang test at tick 8...\n");
 				simulate_hang = true;
 			}
+			++tick;
 			sleep_ms(1000);
 		} else {
 			gpio_put(LED_PIN, 1);

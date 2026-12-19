@@ -53,7 +53,7 @@ int main() {
 	while (true) {
 		uint16_t raw = adc_read();
 		float voltage = raw * conversion_factor;
-		float temp_c = 27.0f - (voltage - 0.706f) / 0.00121f;
+		float temp_c = 27.0f - (voltage - 0.706f) / 0.001721f;
 
 		uint32_t cmd = (temp_c > 35.0f) ? CMD_BLINK_FAST : CMD_BLINK_SLOW;
 		multicore_fifo_push_blocking(cmd);

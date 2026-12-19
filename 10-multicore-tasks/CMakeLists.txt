@@ -13,7 +13,7 @@ add_executable(multicore_tasks
 	src/main.cpp
 )
 
-target_link_Libraries(multicore_tasks
+target_link_libraries(multicore_tasks
 	pico_stdlib
 	pico_multicore
 	hardware_adc

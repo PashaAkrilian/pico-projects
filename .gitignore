@@ -5,5 +5,8 @@ build/
 *.hex
 *.map
 *.csv
+*.dis
+*.o
 compile_commands.json
 .cache/
+03-button-interrupt/sim/sim_interrupt
